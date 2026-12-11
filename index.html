@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Chat</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="site-header">
+  <img class="logo" src="THECHAT_LOGO.png" alt="The Chat">
+  <nav id="examples"></nav>
+</header>
+
+<main>
+
+  <div class="lang-row">
+    <div class="lang">Museum Label</div>
+    <div class="lang">Chat</div>
+  </div>
+
+  <div class="panels">
+
+    <div class="panel input-panel">
+      <h2 class="title"></h2>
+      <p class="artist"></p>
+      <textarea id="input" placeholder="Paste Any Museum Wall Text" autofocus></textarea>
+    </div>
+
+    <div class="actions">
+      <button id="translate">Translate</button>
+      <button id="new">New</button>
+    </div>
+
+    <div class="panel output-panel">
+      <p id="placeholder" class="hint">Translation</p>
+      <p id="empty" class="hint" hidden>Paste a Label First~</p>
+      <div id="output" hidden>
+        <h2 class="title"></h2>
+        <p class="artist"></p>
+        <p id="slang"></p>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<script src="tracery.js"></script>
+<script src="example.js"></script>
+<script src="rules.js"></script>
+<script src="expand.js"></script>
+<script src="translator.js"></script>
+
+</body>
+</html>
