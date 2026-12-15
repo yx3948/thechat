@@ -8,8 +8,12 @@ function getGrammar() {
 	return grammar;
 }
 
-function say(symbol) {
-	return getGrammar().flatten("#" + symbol + "#");
+function say(symbol, word) {
+	var g = getGrammar();
+	g.pushRules("word", [word || ""]);
+	var text = g.flatten("#" + symbol + "#");
+	g.popRules("word");
+	return text;
 }
 
 function getArtworks() {
@@ -55,7 +59,7 @@ function translate(input) {
 	getRules().forEach(function (rule) {
 		text = text.replace(rule.re, function (match) {
 			if (Math.random() > chance) { return match; }
-			slots.push({ from: match, to: matchCase(match, say(rule.symbol)) });
+						slots.push({ from: match, to: matchCase(match, say(rule.symbol, match)) });
 			return "\u0001" + (slots.length - 1) + "\u0001";
 		});
 	});
