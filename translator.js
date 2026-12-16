@@ -90,6 +90,10 @@ function translate(input) {
 }
 
 var input       = document.getElementById("input");
+var examplesBox = document.querySelector(".examples-box");
+function updateExamples() {
+	examplesBox.hidden = input.value !== "";
+}
 var placeholder = document.getElementById("placeholder");
 var emptyMsg    = document.getElementById("empty");
 var output      = document.getElementById("output");
@@ -100,6 +104,7 @@ var currentArtist = "";
 function growTextBox() {
 	input.style.height = "auto";
 	input.style.height = input.scrollHeight + "px";
+		updateExamples();
 }
 
 function showTitle() {
@@ -133,6 +138,7 @@ document.getElementById("translate").addEventListener("click", showResult);
 
 document.getElementById("new").addEventListener("click", function () {
 	input.value = "";
+		updateExamples();
 	currentTitle = "";
 	currentArtist = "";
 	showTitle();
@@ -156,6 +162,7 @@ getArtworks().forEach(function (art) {
 	button.textContent = art.title;
 	button.addEventListener("click", function () {
 		input.value = art.label;
+		updateExamples();
 		currentTitle = art.title;
 		currentArtist = art.artist + ", " + art.date;
 		growTextBox();
